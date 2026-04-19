@@ -15,23 +15,23 @@ function App() {
     dismissModal,
   } = useBingoGame();
 
-  if (gameState === 'start') {
-    return <StartScreen onStart={startGame} />;
-  }
-
   return (
-    <>
-      <GameScreen
-        board={board}
-        winningSquareIds={winningSquareIds}
-        hasBingo={gameState === 'bingo'}
-        onSquareClick={handleSquareClick}
-        onReset={resetGame}
-      />
-      {showBingoModal && (
-        <BingoModal onDismiss={dismissModal} />
+    <div className="min-h-full relative matrix-glow">
+      {gameState === 'start' ? (
+        <StartScreen onStart={startGame} />
+      ) : (
+        <>
+          <GameScreen
+            board={board}
+            winningSquareIds={winningSquareIds}
+            hasBingo={gameState === 'bingo'}
+            onSquareClick={handleSquareClick}
+            onReset={resetGame}
+          />
+          {showBingoModal && <BingoModal onDismiss={dismissModal} />}
+        </>
       )}
-    </>
+    </div>
   );
 }
 

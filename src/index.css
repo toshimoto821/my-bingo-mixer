@@ -1,11 +1,20 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-accent: #2563eb;
-  --color-accent-light: #3b82f6;
-  --color-marked: #dcfce7;
-  --color-marked-border: #22c55e;
-  --color-bingo: #fbbf24;
+  --color-bg: #050b05;
+  --color-surface: rgba(10, 16, 11, 0.78);
+  --color-surface-strong: rgba(8, 12, 8, 0.95);
+  --color-neon: #00ff86;
+  --color-neon-soft: #77ffad;
+  --color-muted: #88ffd1;
+  --color-border: rgba(0, 255, 134, 0.2);
+  --color-panel: rgba(8, 14, 9, 0.88);
+  --color-text: #c7ffd8;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: 'Share Tech Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 }
 
 html,
@@ -16,6 +25,96 @@ body,
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
+  min-height: 100%;
+  background: radial-gradient(circle at top, rgba(0, 255, 134, 0.12), transparent 20%),
+    linear-gradient(180deg, #050b05 0%, #020402 100%);
+  color: var(--color-text);
   -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle at top, rgba(0, 255, 134, 0.14), transparent 22%),
+    linear-gradient(180deg, rgba(0, 255, 134, 0.03), transparent 35%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 100% 40px, 40px 100%;
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.matrix-glow {
+  position: relative;
+  z-index: 1;
+}
+
+.glass-panel {
+  background: rgba(5, 8, 5, 0.72);
+  border: 1px solid rgba(0, 255, 134, 0.14);
+  box-shadow: 0 24px 80px rgba(0, 255, 134, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.glass-panel-strong {
+  background: rgba(4, 7, 4, 0.86);
+  border: 1px solid rgba(0, 255, 134, 0.22);
+}
+
+@keyframes matrix-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-neon {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.02);
+    opacity: 0.92;
+  }
+}
+
+.animate-fade-in-down {
+  animation: matrix-fade-in 0.35s ease-out both;
+}
+
+.animate-pulse-soft {
+  animation: pulse-neon 2.8s ease-in-out infinite;
+}
+
+.text-neon {
+  color: var(--color-neon);
+  text-shadow: 0 0 8px rgba(0, 255, 134, 0.55);
+}
+
+.text-muted {
+  color: rgba(199, 255, 216, 0.85);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
 }

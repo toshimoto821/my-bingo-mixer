@@ -17,38 +17,44 @@ export function GameScreen({
   onReset,
 }: GameScreenProps) {
   return (
-    <div className="flex flex-col min-h-full bg-gray-50">
-      {/* Header */}
-      <header className="flex items-center justify-between p-3 bg-white border-b border-gray-200">
+    <div className="flex min-h-full flex-col text-muted matrix-glow">
+      <header className="flex items-center justify-between gap-4 border-b border-[#0cff8a]/15 bg-[#050a05]/90 px-4 py-4 backdrop-blur-xl">
         <button
           onClick={onReset}
-          className="text-gray-500 text-sm px-3 py-1.5 rounded active:bg-gray-100"
+          className="rounded-full border border-[#0cff8a]/18 bg-[#041005]/85 px-4 py-2 text-sm uppercase tracking-[0.2em] text-[#a4ffb5] shadow-[0_0_20px_rgba(0,255,134,0.1)] hover:bg-[#0e260e]/90"
         >
-          ← Back
+          ← RESTART
         </button>
-        <h1 className="font-bold text-gray-900">Bingo Mixer</h1>
-        <div className="w-16"></div>
+
+        <div className="text-center">
+          <p className="text-xs uppercase tracking-[0.4em] text-[#7cff9d]/70">BINGO MIXER</p>
+          <h1 className="text-xl font-semibold text-[#ddffd9]">Matrix Board</h1>
+        </div>
+
+        <div className="w-20"></div>
       </header>
 
-      {/* Instructions */}
-      <p className="text-center text-gray-500 text-sm py-2 px-4">
-        Tap a square when you find someone who matches it.
-      </p>
+      <div className="mx-auto w-full max-w-4xl px-4 py-5">
+        <div className="rounded-3xl border border-[#0cff8a]/10 bg-[#061007]/85 p-4 text-sm text-[#b8ffbd] shadow-[0_20px_80px_rgba(0,255,134,0.1)]">
+          <p className="tracking-[0.18em] text-[#8eff9d]/80">STATUS</p>
+          <p className="mt-2 leading-6">
+            Tap each square when the match is confirmed. The center is your free space, already active.
+          </p>
+        </div>
+      </div>
 
-      {/* Bingo indicator */}
       {hasBingo && (
-        <div className="bg-amber-100 text-amber-800 text-center py-2 font-semibold text-sm">
-          🎉 BINGO! You got a line!
+        <div className="mx-auto w-full max-w-4xl px-4">
+          <div className="rounded-3xl border border-[#0cff8a]/15 bg-[#06220b]/90 px-4 py-3 text-sm font-semibold text-[#c8ffd4] shadow-[0_0_40px_rgba(0,255,134,0.12)]">
+            🎉 MATRIX BINGO LOCKED — 5 IN A ROW
+          </div>
         </div>
       )}
 
-      {/* Board */}
-      <div className="flex-1 flex items-center justify-center p-3">
-        <BingoBoard
-          board={board}
-          winningSquareIds={winningSquareIds}
-          onSquareClick={onSquareClick}
-        />
+      <div className="flex-1 flex items-center justify-center px-4 pb-8 pt-6">
+        <div className="glass-panel w-full max-w-3xl p-5">
+          <BingoBoard board={board} winningSquareIds={winningSquareIds} onSquareClick={onSquareClick} />
+        </div>
       </div>
     </div>
   );
