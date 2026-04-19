@@ -114,6 +114,12 @@ export function checkBingo(board: BingoSquareData[]): BingoLine | null {
     }
   }
 
+  // Check for four corners bingo
+  const corners = [0, 4, 20, 24];
+  if (corners.every((idx) => board[idx].isMarked)) {
+    return { type: 'corners', index: 0, squares: corners };
+  }
+
   return null;
 }
 

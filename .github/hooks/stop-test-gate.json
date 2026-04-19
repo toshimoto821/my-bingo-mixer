@@ -1,0 +1,7 @@
+{
+  "name": "Stop test gate",
+  "description": "Run the workspace test suite before allowing any agent to finish.",
+  "event": "stop",
+  "scope": "workspace",
+  "command": "npm test"
+}
